@@ -1,5 +1,3 @@
-# Release notes for 7digital API Wrapper version 4.0.0 #
-
 Wrapper v 4.0 introduces a number of breaking changes, and if you are upgrading from earlier versions you should be aware of them and upgrade at a time when you are ready to work through them. The major breaking changes are:
 
 ## dotNet 4.5 and async ##
