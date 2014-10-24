@@ -2,5 +2,5 @@
 
 Links
 ========
-[Usage](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Usage)
-[Version 4 Release Notes](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Version-4.0.0-Release-Notes)
+* [Usage](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Usage)  
+* [Version 4 Release Notes](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Version-4.0.0-Release-Notes)
