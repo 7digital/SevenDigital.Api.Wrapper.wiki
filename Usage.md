@@ -1,6 +1,3 @@
-Simple requests.
------
-
 The usual pattern of using the 7digital Api wrapper is like this:
 
 Release charts endpoint:   
@@ -28,6 +25,37 @@ The pattern has three parts:
 2) The fluent Api is used to specify some parameters using `WithParameter(string name, string value)` or the extension methods that wrap it, such as `ForReleaseId(int id)` and `ForTrackId`. The necessary parameters depend on the endpoint. Some such as the Release/charts endpoint have no mandatory parameters at all; release requires a release id, and so on. These methods chain, i.e. Each one alters and returns the same fluent Api object.
 
 3) It ends with `Please()` which sends the request and returns an awaitable Task for the result data.
+
+Pitfalls
+---------
+
+Do not re-use requests. If you re-use requests, you may get unpredictable, timing-dependant errors when one call overwrites the other  call's state.
+
+Do this:
+
+    var request = Api<Track>.Create;
+    var track1 = await  Api<Track>.Create.ForTrackId(firstId).Please();
+    var track2 = await  Api<Track>.Create.ForTrackId(secondId).Please();
+
+**Don't** do this:
+
+    var badlySharedRequest = Api<Track>.Create;
+    var track1 = await badlySharedRequest.ForTrackId(firstId).Please();
+    var track2 = await badlySharedRequest.ForTrackId(secondId).Please();
+ 
+
+These two code snippets are exactly equivalent:
+
+    var request = Api<ReleaseChart>.Create;
+    var chart = await request.Please();
+
+and
+
+    var chart = await Api<ReleaseChart>.Create.Please();
+
+
+You should use whichever of the two you prefer.
+
 
 Dependencies
 ---------------
