@@ -1,22 +1,40 @@
-Usage
+Simple requests.
 -----
 
-Consuming applications need to provide a concrete implementation of `IApiUri` and `IOAuthCredentials` 
-in order to authenticate with the 7digital Api. Otherwise wrapper will throw `MissingDependencyException`.
-
-Current invocation:
-
-artist/details endpoint
-
-    Artist artist = await Api<Artist>
-        .Create
-        .WithArtistId(1)
-        .Please();
+The usual pattern of using the 7digital Api wrapper is like this:
 
 Release charts endpoint:   
  
     var request = Api<ReleaseChart>.Create;
     var chart = await request.Please();
+
+Track details endpoint:
+
+	var track = await  Api<Track>.Create
+		.ForTrackId(12345)
+		.Please();
+
+Release details endpoint:
+
+	var request = Api<Release>.Create
+		.ForReleaseId(1685647)
+		.WithParameter("country", "GB");
+	var release = await request.Please();
+
+The pattern has three parts:  
+
+1) it starts with a "Create" which specifies the endpoint type. We have a type for each endpoint in the API. This type and the attributes on it define the data returned, the url of the API endpoint, the http method to use and the authentication needed.   The Create() returns a fluent api object.
+
+2) The fluent Api is used to specify some parameters using `WithParameter(string name, string value)` or the extension methods that wrap it, such as `ForReleaseId(int id)` and `ForTrackId`. The necessary parameters depend on the endpoint. Some such as the Release/charts endpoint have no mandatory parameters at all; release requires a release id, and so on. These methods chain, i.e. Each one alters and returns the same fluent Api object.
+
+3) It ends with `Please()` which sends the request and returns an awaitable Task for the result data.
+
+Dependencies
+---------------
+
+Consuming applications need to provide a concrete implementation of `IApiUri` and `IOAuthCredentials` 
+in order to authenticate with the 7digital Api. Otherwise wrapper will throw `MissingDependencyException`.
+
 
 Handling Errors
 ---------------
