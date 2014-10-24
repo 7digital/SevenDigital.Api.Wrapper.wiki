@@ -1,3 +1,5 @@
+#Usual usage
+
 The usual pattern of using the 7digital Api wrapper is like this:
 
 Release charts endpoint:   
@@ -26,9 +28,9 @@ The pattern has three parts:
 
 3) It ends with `Please()` which sends the request and returns an awaitable Task for the result data.
 
-Pitfalls
----------
+## Pitfalls
 
+### Shared state
 Do not re-use requests. If you re-use requests, you may get unpredictable, timing-dependant errors when one call overwrites the other  call's state.
 
 Do this:
@@ -43,6 +45,7 @@ Do this:
     var track1 = await badlySharedRequest.ForTrackId(firstId).Please();
     var track2 = await badlySharedRequest.ForTrackId(secondId).Please();
  
+### Styles 
 
 These two code snippets are exactly equivalent:
 
@@ -57,15 +60,13 @@ and
 You should use whichever of the two you prefer.
 
 
-Dependencies
----------------
+## Dependencies
 
 Consuming applications need to provide a concrete implementation of `IApiUri` and `IOAuthCredentials` 
 in order to authenticate with the 7digital Api. Otherwise wrapper will throw `MissingDependencyException`.
 
 
-Handling Errors
----------------
+## Handling Errors
 
 There are a number of reasons you may experience an error when using the API wrapper. 
 All exceptions inherit from `ApiException` but it is probably not a good idea to have 
@@ -105,8 +106,7 @@ problems with the 7digital API.
 with the user's access token, the user not authenticating your application or an attempt to
 access premium API resources without your application being granted the correct permissions.
 
-Notes
------
+## Notes
 
 A Schema type knows about its endpoint via the [ApiEndpoint] attribute, e.g
 
