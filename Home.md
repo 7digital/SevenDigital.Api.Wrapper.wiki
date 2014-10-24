@@ -2,4 +2,4 @@
 
 Links
 ========
-[Usage]()
+[Usage](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Usage)
