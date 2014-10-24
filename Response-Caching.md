@@ -1,5 +1,3 @@
-# Response caching #
-
 The 7digital Api Wrapper supports response caching via the `IResponseCache` interface.
 
 We assume that you have already chosen a caching technology. This could be Memcached, redis etc, but in the example we will use the simplest one, [MemoryCache](http://msdn.microsoft.com/en-us/library/system.runtime.caching.memorycache(v=vs.110).aspx).
