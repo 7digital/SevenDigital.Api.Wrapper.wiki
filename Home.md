@@ -1,5 +1,7 @@
 ![7digital](http://i.imgur.com/StUnvCy.png?1)
 
+* [Project home page and readme](https://github.com/7digital/SevenDigital.Api.Wrapper)
+
 Pages in this wiki:
 ========
 * [Usage](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Usage)  
