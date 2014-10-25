@@ -4,42 +4,40 @@ The usual pattern of using the 7digital Api wrapper is like this:
 
 Release charts endpoint:   
  
-    var request = Api<ReleaseChart>.Create;
-    var chart = await request.Please();
+    var chart = await Api<ReleaseChart>.Create.Please();
 
 Track details endpoint:
 
-	var track = await  Api<Track>.Create
-		.ForTrackId(12345)
-		.Please();
+    var track = await Api<Track>.Create
+       .ForTrackId(12345)
+       .Please();
 
 Release details endpoint:
 
-	var request = Api<Release>.Create
-		.ForReleaseId(1685647)
-		.WithParameter("country", "GB");
-	var release = await request.Please();
+    var request = Api<Release>.Create
+        .ForReleaseId(1685647)
+        .WithParameter("country", "GB");
+    var release = await request.Please();
 
 The pattern has three parts:  
 
-1) it starts with a "Create" which specifies the endpoint type. We have a type for each endpoint in the API. This type and the attributes on it define the data returned, the url of the API endpoint, the http method to use and the authentication needed.   The Create() returns a fluent api object.
+1) it starts with a `Create` which specifies the endpoint type. We have a type for each endpoint in the API. This type and the attributes on it define the data returned, the url of the API endpoint, the http method to use and the authentication needed. The `Create` returns a new fluent Api object.
 
-2) The fluent Api is used to specify some parameters using `WithParameter(string name, string value)` or the extension methods that wrap it, such as `ForReleaseId(int id)` and `ForTrackId`. The necessary parameters depend on the endpoint. Some such as the Release/charts endpoint have no mandatory parameters at all; release requires a release id, and so on. These methods chain, i.e. Each one alters and returns the same fluent Api object.
+2) The fluent Api is used to specify some parameters using `WithParameter(string name, string value)` or the extension methods that wrap it, such as `ForReleaseId(int id)` and `ForTrackId(int id)`. The necessary parameters depend on the endpoint. Some such as the Release/charts endpoint have no mandatory parameters at all; release requires a release id, and so on. These methods chain, i.e. Each one alters and returns the same fluent Api object.
 
 3) It ends with `Please()` which sends the request and returns an awaitable Task for the result data.
 
 ## Pitfalls
 
 ### Shared state
-Do not re-use requests. If you re-use requests, you may get unpredictable, timing-dependant errors when one call overwrites the other  call's state.
+Do not re-use requests. If you re-use requests, you may get unpredictable, timing-dependant errors when one request overwrites the other request's state.
 
 Do this:
 
-    var request = Api<Track>.Create;
     var track1 = await  Api<Track>.Create.ForTrackId(firstId).Please();
     var track2 = await  Api<Track>.Create.ForTrackId(secondId).Please();
 
-**Don't** do this:
+**Do not** do this:
 
     var badlySharedRequest = Api<Track>.Create;
     var track1 = await badlySharedRequest.ForTrackId(firstId).Please();
