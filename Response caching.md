@@ -1,8 +1,9 @@
-The 7digital Api Wrapper supports response caching via the `IResponseCache` interface.
+The 7digital Api Wrapper supports response caching via the `IResponseCache` interface. You will want to do this for performance reasons, so that repeated requests to the same Api url get responses from cache rather than incurring another network round trip.
 
 We assume that you have already chosen a caching technology. This could be Memcached, redis etc, but in the example we will use the simplest one, [MemoryCache](http://msdn.microsoft.com/en-us/library/system.runtime.caching.memorycache(v=vs.110).aspx).
 
-In order to cache responses you must supply an implementation of  `IResponseCache` that stores and retrieves data in your cache. Then you attach it to the `IFluentApi` with the `UsingCache` method.
+In order to cache responses you must supply an implementation of  `IResponseCache` that stores and retrieves data in your cache. Then you attach an instance of the interface to the `IFluentApi` with the `UsingCache` method.
+
 
 Here is a sample implementation of a `IResponseCache` that stores values in a MemoryCache. This can be adapted to use a different underlying cache.
 
