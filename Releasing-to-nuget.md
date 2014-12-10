@@ -22,7 +22,7 @@ You should now have a local copy of your release.
 For this you will need the `buildpackage/buildpackage.ps1` script, details of which are [here](https://github.com/7digital/SevenDigital.Api.Wrapper/blob/master/buildpackage/manual-buildpackage-instructions.md).
 
 * `nuget setApiKey {API_KEY}`  
- Set nuget api key to the 7digital account key, if you don't have this you'll need to get it from someone who has.
+ Set nuget api key to the 7digital account key, if you don't have this you'll need to get it from someone who has. You should only need to do this step once.
 * `cd buildpackages`   
  navigate to the buildpackages folder 
 * `.\buildpackage.ps1 -v "{VERSION}" -s "{LOCALPATH}" `   
