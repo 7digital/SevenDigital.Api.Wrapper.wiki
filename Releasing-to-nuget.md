@@ -22,6 +22,9 @@ You should now have a local copy of your release.
 For this you will need the `buildpackage/buildpackage.ps1` script, details of which are [here](https://github.com/7digital/SevenDigital.Api.Wrapper/blob/master/buildpackage/manual-buildpackage-instructions.md).
 
 * Set up 7digital nuget api key, if you don't have this you'll need to get it from someone who has.
-* `cd buildpackages` - navigate to the `buildpackages` folder
-* `.\buildpackage.ps1 -v "{VERSION}" -s "{LOCALPATH}" ` - perform a dry run, -s so that you can check the nuspec file and package to make sure it's all OK
-* `.\buildpackage.ps1 -v "{VERSION}" -push true` - Push the version to public nuget
+* `cd buildpackages`   
+ navigate to the buildpackages folder 
+* `.\buildpackage.ps1 -v "{VERSION}" -s "{LOCALPATH}" `   
+ perform a dry run, -s so that you can check the nuspec file and package to make sure it's all OK        
+* `.\buildpackage.ps1 -v "{VERSION}" -push true`   
+ Push the version to public nuget  
