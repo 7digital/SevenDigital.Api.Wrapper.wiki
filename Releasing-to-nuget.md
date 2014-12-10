@@ -1,0 +1,24 @@
+In order to release a version to Nuget you must do the following:
+
+### 1. Create the release
+
+We try to use [semantic versioning](http://semver.org/) for this. Check the latest release and use your knowledge of what's been added since then to figure out the new version number. If you're not sure, then ask around.
+You'll then need to write some helpful release notes, containing new features, breaking changes etc. Always append your version tag name with `v` as directed.
+
+### 2. Checkout the release tag locally
+
+If you've followed the contributing.md doc correctly, then you should have an `upstream` remote pointing to the main 7digital fork. Then run the following from the command line, it's best to use the powershell terminal from here on it as you'll need it for step 3.
+
+* `git fetch upstream tags`
+* `git checkout {VERSION}` where {VERSION} is your new release number (e.g. v5.0.1)
+
+You should now have a local copy of your release.
+
+### 3. Publish to nuget
+
+For this you will need the `buildpackage/buildpackage.ps1` script, details of which are [here](https://github.com/7digital/SevenDigital.Api.Wrapper/blob/master/buildpackage/manual-buildpackage-instructions.md).
+
+* Set up 7digital nuget api key, if you don't have this you'll need to get it from someone who has.
+* `cd buildpackages` - navigate to the `buildpackages` folder
+* `.\buildpackage.ps1 -v "{VERSION}" -s "{LOCALPATH}" ` - perform a dry run, -s so that you can check the nuspec file and package to make sure it's all OK
+* `.\buildpackage.ps1 -v "{VERSION}" -push true` - Push the version to public nuget
