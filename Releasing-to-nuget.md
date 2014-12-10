@@ -1,4 +1,4 @@
-In order to release a version to Nuget you must do the following:
+In order to release a version to NuGet you must do the following:
 
 ### 1. Create the release within github
 
@@ -17,7 +17,7 @@ If you've followed the [Contributing](https://github.com/7digital/SevenDigital.A
 
 You should now have a local copy of your release.
 
-### 3. Publish to nuget
+### 3. Publish to NuGet
 
 For this you will need the `buildpackage/buildpackage.ps1` script, details of which are [here](https://github.com/7digital/SevenDigital.Api.Wrapper/blob/master/buildpackage/manual-buildpackage-instructions.md).
 
