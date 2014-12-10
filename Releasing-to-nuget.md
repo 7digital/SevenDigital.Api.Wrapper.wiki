@@ -29,3 +29,11 @@ For this you will need the `buildpackage/buildpackage.ps1` script, details of wh
  perform a dry run, -s so that you can check the nuspec file and package to make sure it's all OK        
 * `.\buildpackage.ps1 -v "{VERSION}" -push true`   
  Push the version to public nuget  
+
+### 4. Finish off
+
+It's important for your own sanity to checkout master again
+
+* `git checkout master`
+
+It's also a good idea to check the [NuGet website](https://www.nuget.org/packages/SevenDigital.Api.Wrapper/) to make sure your released package is there
