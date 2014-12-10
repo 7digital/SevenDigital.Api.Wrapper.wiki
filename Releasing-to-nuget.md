@@ -1,8 +1,8 @@
 In order to release a version to Nuget you must do the following:
 
-### 1. Create the release
+### 1. Create the release within github
 
-We try to use [semantic versioning](http://semver.org/) for this. Check the latest release and use your knowledge of what's been added since then to figure out the new version number. If you're not sure, then ask around.
+We try to use [semantic versioning](http://semver.org/) for this. Check the [latest release](https://github.com/7digital/SevenDigital.Api.Wrapper/releases) and use your knowledge of what's been added since then to figure out the new version number. If you're not sure, then ask around.
 You'll then need to write some helpful release notes, containing new features, breaking changes etc. Always append your version tag name with `v` as directed.
 
 ### 2. Checkout the release tag locally
