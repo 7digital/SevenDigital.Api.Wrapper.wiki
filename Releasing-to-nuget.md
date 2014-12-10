@@ -10,7 +10,7 @@ You'll then need to write some helpful release notes, containing new features, b
 
 ### 2. Checkout the release tag locally
 
-If you've followed the [Contributing](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Contributing) instructions correctly, then you should have an `upstream` remote pointing to the main 7digital fork. Then run the following from the command line, it's best to use the powershell terminal from here, as you'll need it for step 3.
+If you've followed the [Contributing](https://github.com/7digital/SevenDigital.Api.Wrapper/wiki/Contributing) instructions correctly, then you should have an `upstream` remote pointing to the main 7digital fork. Then run the following from the command line, it's best to use the powershell terminal from here, as you'll need it for step 3. [posh-git](https://chocolatey.org/packages/poshgit) is useful for powershell git integration.
 
 * `git fetch upstream --tags`
 * `git checkout v{VERSION}` where `{VERSION}` is your new release number (e.g. `5.0.1`)
