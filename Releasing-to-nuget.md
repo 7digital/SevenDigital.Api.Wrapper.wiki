@@ -4,7 +4,7 @@ In order to release a version to Nuget you must do the following:
 
 We try to use [semantic versioning](http://semver.org/) for this. Check the [latest release](https://github.com/7digital/SevenDigital.Api.Wrapper/releases) and use your knowledge of what's been added since then to figure out the new version number. If you're not sure, then ask around.
 
-Remember to point your release at the last commit that's contained within. Usually this will be HEAD / master, but it may not be. If you need to do this, click the **Recent Commits** tab within the **Target** dropdown and select the correct commit from there.
+Remember to point your release at the last commit that's the release contains. Usually this will be HEAD / master, but it may not be. If you need to do this, click the **Recent Commits** tab within the **Target** dropdown and select the correct commit from there.
 
 You'll then need to write some helpful release notes, containing new features, breaking changes etc. Always append your version tag name with `v` as directed.
 
