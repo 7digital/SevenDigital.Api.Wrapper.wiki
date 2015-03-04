@@ -13,7 +13,7 @@ The following methods are useful to and have the wrapper send a http request tha
 
 **WithMethod**: Manually specify the http method for the request.
 
-**WithPayload**: Used to specify a request body as json or xml. Useful when you need a post body.
+**WithPayload**: Used to specify a request body as json, xml or form-url encoded. Useful when you need a post body.
 
 **WithAccept**: specify the Accept header to send. We supply some default values:
 *  `AcceptFormat.XmlOnly` – a header of `Accept: application/xml` will be sent.
