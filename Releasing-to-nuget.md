@@ -25,7 +25,7 @@ For this you will need the `buildpackage/buildpackage.ps1` script, details of wh
 
 * `nuget setApiKey {API_KEY}`  
  Set nuget api key to the 7digital account key, if you don't have this you'll need to get it from someone who has. You should only need to do this step once.
-* `cd buildpackages`   
+* `cd buildpackage`   
  navigate to the buildpackages folder 
 * `.\buildpackage.ps1 -v "{VERSION}" -s "{LOCALPATH}" `   
  perform a dry run, -s so that you can check the nuspec file and package to make sure it's all OK        
