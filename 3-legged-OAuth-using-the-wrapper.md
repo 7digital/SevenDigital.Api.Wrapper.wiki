@@ -26,8 +26,6 @@ Details of the web-page where access can be granted is here: http://developer.7d
 
 Replace `YOUR_KEY_HERE` with your api key, and `oauth_token` / `oauth_secret` with the ones returned by the call to the request/token endpoint above.
 
-Finally:
-
 #### Exchange authorised Request Token for Access Token:
 
 ```
