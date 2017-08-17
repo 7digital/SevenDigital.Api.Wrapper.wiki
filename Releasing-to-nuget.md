@@ -6,7 +6,7 @@ We try to use [semantic versioning](http://semver.org/) for this. Check the [lat
 
 Remember to point your release at the last commit that the release contains. Usually this will be HEAD / master, but it may not be. If you need to do this, click the **Recent Commits** tab within the **Target** dropdown and select the correct commit from there.
 
-You'll then need to write some helpful release notes, containing new features, breaking changes etc. Always append your version tag name with `v` as directed.
+You'll then need to write some helpful release notes, containing new features, breaking changes etc. Always prepend your version tag name with `v` as directed.
 
 ### 2. Checkout the release tag locally
 
