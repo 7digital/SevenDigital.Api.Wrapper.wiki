@@ -23,6 +23,7 @@ You should now have a local copy of your release.
 
 For this you will need the `buildpackage/buildpackage.ps1` script, details of which are [here](https://github.com/7digital/SevenDigital.Api.Wrapper/blob/master/buildpackage/buildpackage-instructions.md).
 
+* Install the latest version of the NuGet CLI, [chocolatey](https://chocolatey.org/packages/NuGet.CommandLine) works well for this.
 * `nuget setApiKey {API_KEY}`  
  Set nuget api key to the 7digital account key, if you don't have this you'll need to get it from someone who has. You should only need to do this step once.
 * `cd buildpackage`   
